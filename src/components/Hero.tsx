@@ -1,10 +1,8 @@
 
-import React from 'react';
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { motion } from "framer-motion";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 const Hero = () => {
   const { language } = useLanguage();
@@ -38,18 +36,23 @@ const Hero = () => {
               >ШЫҢҒЫС БАЙЖАН</motion.span></>
             )}
           </motion.h1>
-          <motion.p 
+          <motion.p
+            className="text-sm font-semibold uppercase tracking-[0.2em] text-primary mb-3"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.35 }}
+          >
+            {language === 'en' ? 'ASR / Speech Data Engineer · Data / Evaluation Engineer' : 'Инженер по речевым данным · Инженер по оценке качества'}
+          </motion.p>
+          <motion.p
             className="text-xl text-muted-foreground mb-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.4 }}
           >
-            {language === 'en' ? (
-  'NU ELCE Alumnus | Data Analyst & Technical Support Specialist @ Bilim Group Media | I graduated in Electrical and Computer Engineering from Nazarbayev University and now apply my passion for data, analytics, and technology to support and optimize educational solutions.'
-) : (
-  'Выпускник ELCE @ НУ | Аналитик данных и специалист технической поддержки @ Bilim Group Media | Я окончил Назарбаев Университет по специальности электротехника и компьютерная инженерия и сейчас применяю свои знания в области данных, аналитики и технологий для поддержки и оптимизации образовательных решений.'
-)}
-
+            {language === 'en'
+              ? 'I build speech data pipelines and evaluation workflows in Astana, turning complex audio into reliable, traceable datasets. I bring a background in electrical and computer engineering from Nazarbayev University, with experience across machine learning, analytics, and software engineering.'
+              : 'В Астане я создаю конвейеры обработки речи и процессы оценки качества, превращая сложные аудиоданные в надёжные и прослеживаемые датасеты. Я выпускник Назарбаев Университета по направлению «Электротехника и компьютерная инженерия» с опытом в машинном обучении, аналитике и разработке ПО.'}
           </motion.p>
           <motion.div 
             className="flex flex-wrap gap-4"
@@ -65,8 +68,8 @@ const Hero = () => {
                 className="rounded-full bg-[#FAF6E6] text-black hover:bg-[#f0ebd5] font-bold text-lg px-6 py-2 transition-all duration-300" 
                 asChild
               >
-                <a href="#projects">
-                  {language === 'en' ? 'VIEW MY WORK' : 'ПОСМОТРЕТЬ РАБОТЫ'} <ArrowRight className="ml-2 h-4 w-4 animate-bounce" />
+                <a href="#experience">
+                  {language === 'en' ? 'EXPLORE MY WORK' : 'МОЙ ОПЫТ'} <ArrowRight className="ml-2 h-4 w-4 animate-bounce" />
                 </a>
               </Button>
             </motion.div>

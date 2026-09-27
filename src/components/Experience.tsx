@@ -1,18 +1,80 @@
 
 import React, { useState } from 'react';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/hooks/useLanguage";
 import { motion, Variants } from "framer-motion";
-import { ChevronDown, Briefcase, Award, Clock, CalendarDays } from "lucide-react";
+import { ChevronDown, Briefcase, CalendarDays, MapPin } from "lucide-react";
 
-const experienceData = [
+type ExperienceEntry = {
+  id: number;
+  role: string;
+  roleRu: string;
+  company: string;
+  period: string;
+  periodRu: string;
+  description: string;
+  descriptionRu: string;
+  highlights?: string[];
+  highlightsRu?: string[];
+  location?: string;
+  locationRu?: string;
+  skills: string[];
+  colorClass: string;
+};
+
+const experienceData: ExperienceEntry[] = [
+  {
+    id: 8,
+    role: "ASR / Speech Data Engineer",
+    roleRu: "Инженер по распознаванию речи и речевым данным",
+    company: "Public Association International Society “Qazaq Tili”",
+    period: "Jun 2026 – Present",
+    periodRu: "Июн 2026 – настоящее время",
+    location: "Astana, Kazakhstan",
+    locationRu: "Астана, Казахстан",
+    description: "I build end-to-end speech data pipelines that turn diverse audio into structured, quality-checked corpora for human and AI transcription.",
+    descriptionRu: "Разрабатываю полный цикл обработки речевых данных: от разнородных аудиоисточников до структурированных корпусов с проверенным качеством для ручной и автоматической транскрипции.",
+    highlights: [
+      "Collect and prepare audiobooks, broadcasts, podcasts, and educational recordings; process audio with Demucs, Silero VAD, and FFmpeg for separation, speech detection, conversion, and segmentation.",
+      "Integrate Whisper Turbo KSC2 and FreedomSpeech API for automated transcription, with speaker diarization and resumable batch processing.",
+      "Apply XLM-R/Punct47 for punctuation and capitalization, then check language, repetition, and audio–transcript consistency.",
+      "Deliver traceable datasets through deduplication, standardized metadata, quality validation, and verified synchronization across local and cloud storage."
+    ],
+    highlightsRu: [
+      "Собираю и подготавливаю аудиокниги, эфирные записи, подкасты и образовательные материалы; применяю Demucs, Silero VAD и FFmpeg для разделения, обнаружения речи, конвертации и сегментации.",
+      "Интегрирую Whisper Turbo KSC2 и FreedomSpeech API для автоматической транскрипции с диаризацией и возобновляемой пакетной обработкой.",
+      "Использую XLM-R/Punct47 для пунктуации и регистра, затем проверяю язык, повторы и согласованность аудио с транскриптом.",
+      "Готовлю прослеживаемые датасеты: устраняю дубликаты, стандартизирую метаданные, проверяю качество и синхронизацию локального и облачного хранения."
+    ],
+    skills: ["Python", "ASR", "Demucs", "Silero VAD", "FFmpeg", "Whisper", "Data Quality"],
+    colorClass: "bg-[#FAF6E6] dark:bg-secondary/40"
+  },
+  {
+    id: 9,
+    role: "Data / Evaluation Engineer",
+    roleRu: "Инженер по данным и оценке качества",
+    company: "Public Association International Society “Qazaq Tili”",
+    period: "Jan 2026 – Present",
+    periodRu: "Янв 2026 – настоящее время",
+    location: "Astana, Kazakhstan",
+    locationRu: "Астана, Казахстан",
+    description: "Contributing to a collaboration project with OpenAI in data and evaluation engineering.",
+    descriptionRu: "Участвую в совместном проекте с OpenAI по инженерии данных и оценке качества.",
+    highlights: [
+      "Support evaluation workflows with reproducible data checks, consistent metadata, and traceable review results."
+    ],
+    highlightsRu: [
+      "Поддерживаю процессы оценки качества с воспроизводимыми проверками данных, единообразными метаданными и прослеживаемыми результатами ревью."
+    ],
+    skills: ["Data Engineering", "Evaluation", "Quality Assurance", "Python"],
+    colorClass: "bg-secondary/40 dark:bg-[#2A2A2A]"
+  },
   {
     id: 1,
     role: "Data Analyst and Technical Support Specialist",
     roleRu: "Аналитик Данных и Специалист по Технической Поддержке",
     company: "Bilim Group, BMG Upskill",
-    period: "Аug 2025 - now",
+    period: "Aug 2025 – Present",
     periodRu: "Август 2025 - настоящее время",
     description: "Current Project - Coursera Qazaqstan.",
     descriptionRu: "Актуальный Проект - Coursera Qazaqstan.",
@@ -131,8 +193,8 @@ const Experience = () => {
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             {language === 'en' 
-              ? 'My professional journey in software development and research, along with the valuable experience I\'ve gained along the way.'
-              : 'Мой профессиональный путь в разработке программного обеспечения и исследованиях, а также ценный опыт, который я получил.'}
+              ? 'Building reliable speech datasets and evaluation workflows, grounded in software engineering, analytics, and research.'
+              : 'Создаю надёжные речевые датасеты и процессы оценки качества, опираясь на опыт в разработке, аналитике и исследованиях.'}
           </p>
           <div className="mt-4 bg-primary/5 p-3 rounded-lg max-w-max mx-auto border border-primary/10">
             <p className="text-sm font-medium text-primary dark:text-primary flex items-center gap-2">
@@ -149,18 +211,28 @@ const Experience = () => {
           whileInView="show"
           viewport={{ once: true }}
         >
-          {experienceData.map((exp, index) => (
+          {experienceData.map((exp) => (
             <motion.div 
               key={exp.id}
               variants={item}
-              className={`group rounded-lg border border-border/50 transition-all duration-500 hover:border-primary/30 ${exp.colorClass} backdrop-blur-sm overflow-hidden cursor-pointer`}
               onClick={() => handleItemClick(exp.id)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  event.preventDefault();
+                  handleItemClick(exp.id);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-expanded={expandedItem === exp.id}
+              aria-controls={`experience-details-${exp.id}`}
+              className={`group rounded-lg border border-border/50 transition-all duration-500 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${exp.colorClass} backdrop-blur-sm overflow-hidden cursor-pointer`}
               whileHover={{ 
                 boxShadow: "0 10px 30px -15px rgba(var(--primary), 0.15)",
                 y: -5
               }}
             >
-              <div className="p-5 flex justify-between items-start gap-4">
+              <div className="p-5 flex flex-col sm:flex-row sm:justify-between items-start gap-4">
                 <div className="flex items-start gap-4">
                   <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Briefcase className="h-6 w-6" />
@@ -170,6 +242,12 @@ const Experience = () => {
                       {language === 'en' ? exp.role : exp.roleRu}
                     </h3>
                     <p className="text-muted-foreground">{exp.company}</p>
+                    {exp.location && (
+                      <p className="text-sm text-muted-foreground flex items-center gap-1 mt-1">
+                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                        {language === 'en' ? exp.location : exp.locationRu}
+                      </p>
+                    )}
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
@@ -188,7 +266,9 @@ const Experience = () => {
                 </div>
               </div>
                 
-              <motion.div 
+              <motion.div
+                id={`experience-details-${exp.id}`}
+                aria-hidden={expandedItem !== exp.id}
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ 
                   height: expandedItem === exp.id ? "auto" : 0,
@@ -205,6 +285,13 @@ const Experience = () => {
               >
                 <div className="mt-4">
                   <p className="mb-4 text-foreground">{language === 'en' ? exp.description : exp.descriptionRu}</p>
+                  {exp.highlights && (
+                    <ul className="mb-4 list-disc space-y-2 pl-5 text-foreground">
+                      {(language === 'en' ? exp.highlights : exp.highlightsRu ?? exp.highlights).map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  )}
                   <div className="flex flex-wrap gap-2 mt-3">
                     {exp.skills.map((skill, idx) => (
                       <motion.div

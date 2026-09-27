@@ -57,7 +57,7 @@ const Footer = () => {
           >
             <p className="text-lg font-bold font-heading uppercase tracking-tight">Shyngys Baizhan</p>
             <p className="text-muted-foreground">
-              {language === 'en' ? 'Software Engineer' : 'Инженер-программист'}
+              {language === 'en' ? 'Speech Data & Evaluation Engineer' : 'Инженер по речевым данным и оценке качества'}
             </p>
           </motion.div>
           

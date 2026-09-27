@@ -1,9 +1,14 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Database, Box, GitBranch, Terminal } from 'lucide-react';
+import { AudioLines, Database, Box, GitBranch, Terminal } from 'lucide-react';
+import { useLanguage } from '@/hooks/useLanguage';
 
 const technologies = [
+  { name: "Whisper", color: "#10A37F", icon: <AudioLines className="h-8 w-8" /> },
+  { name: "Demucs", color: "#7C3AED", icon: <AudioLines className="h-8 w-8" /> },
+  { name: "Silero VAD", color: "#0EA5E9", icon: <AudioLines className="h-8 w-8" /> },
+  { name: "FFmpeg", color: "#4B8E2B", icon: <Terminal className="h-8 w-8" /> },
   { 
     name: "React JS", 
     color: "#61DAFB",
@@ -92,15 +97,18 @@ const boxVariants = {
 };
 
 const TechStack = () => {
+  const { language } = useLanguage();
   return (
     <section id="tech-stack" className="py-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 uppercase tracking-tight animate-fade-up">
-            MY TECH STACK
+            {language === 'en' ? 'My Tech Stack' : 'Мой стек технологий'}
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto animate-fade-up">
-            Technologies and tools I work with to bring ideas to life.
+            {language === 'en'
+              ? 'The speech, data, and software tools I use in my work.'
+              : 'Инструменты для работы с речью, данными и разработкой ПО.'}
           </p>
         </div>
         

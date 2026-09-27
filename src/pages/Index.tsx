@@ -18,16 +18,16 @@ const Index = () => {
   // Smooth scroll effect
   useEffect(() => {
     const handleScrollToAnchor = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (target.tagName === 'A' && target.getAttribute('href')?.startsWith('#')) {
+      const link = (e.target as Element).closest('a[href^="#"]');
+      if (link) {
         e.preventDefault();
-        
-        const id = target.getAttribute('href')?.substring(1);
-        const element = document.getElementById(id || '');
-        
-        if (element) {
+
+        const id = link.getAttribute('href')?.slice(1);
+        const element = id ? document.getElementById(id) : null;
+
+        if (!id || element) {
           window.scrollTo({
-            top: element.offsetTop - 80, // Adjust for navbar
+            top: element ? element.getBoundingClientRect().top + window.scrollY - 80 : 0,
             behavior: 'smooth'
           });
         }

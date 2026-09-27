@@ -6,6 +6,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { Check } from "lucide-react";
 
 const skillsData = {
+  speechdata: ["ASR", "Speech Corpora", "Whisper", "Demucs", "Silero VAD", "FFmpeg", "Speaker Diarization", "Transcription QA", "Dataset Validation"],
   frontend: ["HTML/CSS", "JavaScript", "TypeScript", "React", "Redux", "Next.js", "Tailwind CSS", "Framer Motion"],
   backend: ["Node.js", "Express", "Java", "Spring Boot", "GraphQL", "RESTful APIs", "Microservices"],
   databases: ["MongoDB", "PostgreSQL", "MySQL", "Redis", "Firebase"],
@@ -23,7 +24,7 @@ const cardVariants = {
     y: 0,
     opacity: 1,
     transition: {
-      type: "spring",
+      type: "spring" as const,
       bounce: 0.4,
       duration: 0.8,
       delay: i * 0.1
@@ -55,6 +56,7 @@ const Skills = () => {
   
   // Categories translations
   const categories = {
+    speechdata: { en: "Speech & Data Engineering", ru: "Инженерия речевых данных" },
     frontend: { en: "Frontend Development", ru: "Фронтенд Разработка" },
     backend: { en: "Backend Development", ru: "Бэкенд Разработка" },
     databases: { en: "Databases", ru: "Базы Данных" },
@@ -97,8 +99,8 @@ const Skills = () => {
             viewport={{ once: true }}
           >
             {language === 'en' 
-              ? 'The tools, languages, and technologies I use to bring ideas to life.'
-              : 'Инструменты, языки и технологии, которые я использую для воплощения идей в жизнь.'}
+              ? 'Tools for speech data pipelines, evaluation, and software development.'
+              : 'Инструменты для обработки речевых данных, оценки качества и разработки ПО.'}
           </motion.p>
         </motion.div>
         

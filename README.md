@@ -30,10 +30,10 @@ To run this project locally:
 
 ```sh
 # Clone the repository
-git clone https://github.com/soyelshyngys/portfolio.git
+git clone https://github.com/soyelshyngys/soyelshyngys-portfolio.git
 
 # Navigate to project directory
-cd portfolio
+cd soyelshyngys-portfolio
 
 # Install dependencies
 npm install

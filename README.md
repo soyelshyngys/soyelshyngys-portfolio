@@ -1,47 +1,30 @@
+# Shyngys Baizhan · portfolio
 
-# Shyngys Baizhan - Portfolio Website
+This is the [English and Russian version](https://soyelshyngys-portfolio.vercel.app/)
+of my portfolio. For the interactive room, see the [3D site](https://soyelshyngys.github.io/)
+or its [source](https://github.com/soyelshyngys/soyelshyngys.github.io).
 
-## Project Overview
+## Run it locally
 
-This is my professional portfolio website built with modern web technologies. It showcases my skills, experiences, and projects in a clean and user-friendly interface.
-
-## Features
-
-- Responsive design for all devices
-- Dark/Light theme toggle
-- English/Russian language support
-- Interactive animations
-- Project showcase
-- Skills and experience sections
-- Contact form
-
-## Technologies Used
-
-- React with TypeScript
-- Vite for fast development
-- TailwindCSS for styling
-- Framer Motion for animations
-- shadcn/ui component library
-- Lucide React for icons
-
-## Local Development
-
-To run this project locally:
+Use Node.js and npm from the repository root.
 
 ```sh
-# Clone the repository
-git clone https://github.com/soyelshyngys/soyelshyngys-portfolio.git
-
-# Navigate to project directory
-cd soyelshyngys-portfolio
-
-# Install dependencies
-npm install
-
-# Start development server
+npm ci
 npm run dev
 ```
 
-## License
+Open [localhost:8080](http://localhost:8080). Run `npm run lint` and
+`npm run build` before publishing. Vite writes the production site to
+`dist/`. Use `npm run preview` to check that build.
 
-All rights reserved © Shyngys Baizhan
+## Make a change
+
+- [Index.tsx](src/pages/Index.tsx) sets the order of the sections.
+- [projects.ts](src/data/projects.ts) holds the descriptions, links and images for both languages.
+- [Experience.tsx](src/components/Experience.tsx) contains the roles and their expandable details.
+- [Contact.tsx](src/components/Contact.tsx) submits to Web3Forms. Submitting a valid form sends a real message. To test locally, intercept the request in the browser or use a separate form key.
+
+Try the language and theme switches at the bottom of the page. Follow a
+section link and expand an experience entry using the keyboard.
+
+[MIT license](LICENSE)
